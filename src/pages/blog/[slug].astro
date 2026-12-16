@@ -58,6 +58,7 @@ function formatDate(date: Date) {
   description={post.data.description}
   canonicalURL={new URL(Astro.url.pathname, Astro.site).href}
   lang={post.data.lang}
+  image={post.data.cover && new URL(post.data.cover.src, Astro.site).href}
 >
   <!-- Reading progress bar -->
   <div

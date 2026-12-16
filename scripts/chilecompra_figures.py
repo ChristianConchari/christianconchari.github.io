@@ -1,4 +1,4 @@
-"""Draws the SVG figures of the ChileCompra post. Run from the repo root:
+"""Draws the SVG figures and the cover of the ChileCompra post. Run from the repo root:
 
     python3 scripts/chilecompra_figures.py
 
@@ -6,8 +6,12 @@ The figures carry no colours or fonts, only classes styled in
 src/styles/figures.css; the post inlines them (rehype-inline-figures), so they
 follow the site's theme. Each is 640 units wide, about the post column, so font
 sizes render close to 1:1.
+
+The cover is a PNG (social previews cannot read the theme), so it carries the
+dark theme's colours itself and needs rsvg-convert.
 """
 
+import subprocess
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -210,7 +214,43 @@ def ladder():
     save("blog4-fig4-escalera", 364, p)
 
 
+def cover():
+    """1200x630. The post page and the blog cards crop it with object-cover, so
+    everything stays inside x 110-1090 and y 165-465."""
+    # Dark theme tokens from src/styles/global.css (red is Tailwind's red-500).
+    bg, border, ink = "#101116", "#2b2e39", "#f1f2f6"
+    muted, bad = "#a8aabc", "#fb2c36"
+    sans, mono = "Inter, sans-serif", "'Fira Code', monospace"
+
+    def label(x, y, s, size, fill=ink, family=sans, anchor="start", weight=400):
+        return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
+                f'font-family="{family}" text-anchor="{anchor}" '
+                f'font-weight="{weight}">{escape(s)}</text>')
+
+    p = [f'<rect width="1200" height="630" fill="{bg}"/>',
+         label(144, 189, "Una orden de compra", 26, muted)]
+    for i, item in enumerate(("Papel", "Tóner", "Guantes", "Sillas")):
+        y = 207 + i * 66
+        p += [
+            f'<rect x="120" y="{y}" width="480" height="56" rx="10" fill="{border}"/>',
+            label(144, y + 39, item, 30),
+            f'<rect x="382" y="{y + 6}" width="206" height="44" rx="8" fill="{bad}" '
+            f'fill-opacity="0.16" stroke="{bad}" stroke-width="2"/>',
+            label(485, y + 39, "$ 1 000", 31, family=mono, anchor="middle", weight=600),
+        ]
+    p += [
+        label(870, 326, "2,2×", 190, bad, sans, "middle", 700),
+        label(870, 402, "lo que infla una suma", 38, anchor="middle", weight=600),
+        label(870, 450, "sin revisar", 38, anchor="middle", weight=600),
+    ]
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">'
+           + "".join(p) + "</svg>")
+    subprocess.run(["rsvg-convert", "-o", str(OUT / "portada.png")],
+                   input=svg.encode(), check=True)
+
+
 architecture()
 grain()
 verifier()
 ladder()
+cover()

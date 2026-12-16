@@ -6,6 +6,8 @@ tags: ["NLP", "Text-to-SQL", "Evaluación"]
 readingTime: 5
 featured: false
 lang: "es"
+cover: "../../assets/blog/chilecompra/portada.png"
+coverAlt: "Cuatro líneas de una misma orden de compra repiten el total $ 1 000. Al lado: 2,2×, lo que infla una suma sin revisar."
 ---
 
 El Estado de Chile publica cada mes sus órdenes de compra. Los datos están abiertos, pero responder con ellos una pregunta como «¿cuánto se compró en enero?» exige saber prepararlos: entender qué representa cada fila, qué significan 80 columnas sin diccionario oficial y cómo evitar sumar dos veces lo mismo.
