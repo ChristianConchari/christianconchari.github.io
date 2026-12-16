@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import chilecompraCover from '../assets/blog/chilecompra/portada.png';
 import SectionWrapper from '../layouts/SectionWrapper.astro';
 import Icon from './Icon.astro';
 import SectionHeading from './ui/SectionHeading.astro';
@@ -12,9 +15,10 @@ interface Project {
   description: string;
   tags: string[];
   categories: ProjectCategory[];
-  githubUrl: string;
+  githubUrl?: string;
   liveUrl?: string;
-  image?: string;
+  postUrl?: string;
+  image?: ImageMetadata;
 }
 
 const filterCategories: Array<'All' | ProjectCategory> = [
@@ -27,6 +31,14 @@ const filterCategories: Array<'All' | ProjectCategory> = [
 ];
 
 const projects: Project[] = [
+  {
+    title: "ChileCompra Procurement Analyst",
+    description: "Ask about Chile's public procurement data and rules in Spanish. A local model writes the SQL and code checks it before it runs; legal answers cite the articles. Built as a prototype I keep developing.",
+    tags: ["Python", "LLM", "Text-to-SQL", "RAG", "DuckDB"],
+    categories: ["AI & ML"],
+    postUrl: "/blog/que-aporta-cada-componente-text-to-sql/",
+    image: chilecompraCover
+  },
   {
     title: "AI Crop Emergence & Harvest Prediction",
     description: "Predictive model designed to identify critical agricultural stages using time-series analysis and satellite imagery for precision farming.",
@@ -100,9 +112,11 @@ const projects: Project[] = [
         <div class="relative h-48 overflow-hidden">
           {project.image ? (
             <>
-              <img
+              <Image
                 src={project.image}
                 alt={project.title}
+                widths={[400, 800]}
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div class="absolute inset-0 bg-primary/10 group-hover:opacity-0 transition-opacity duration-300" />
@@ -122,15 +136,26 @@ const projects: Project[] = [
               {project.title}
             </h3>
             <div class="flex items-center gap-2 shrink-0">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${project.title} source code on GitHub`}
-                class="text-muted-light dark:text-muted-dark hover:text-primary transition-colors duration-200"
-              >
-                <Icon name="code-brackets" class="w-4 h-4" />
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} source code on GitHub`}
+                  class="text-muted-light dark:text-muted-dark hover:text-primary transition-colors duration-200"
+                >
+                  <Icon name="code-brackets" class="w-4 h-4" />
+                </a>
+              )}
+              {project.postUrl && (
+                <a
+                  href={project.postUrl}
+                  aria-label={`Read the post about ${project.title}`}
+                  class="text-muted-light dark:text-muted-dark hover:text-primary transition-colors duration-200"
+                >
+                  <Icon name="external-link" class="w-4 h-4" />
+                </a>
+              )}
               {project.liveUrl && (
                 <a
                   href={project.liveUrl}
