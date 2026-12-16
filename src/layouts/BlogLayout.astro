@@ -1,5 +1,6 @@
 ---
 import BlogHeader from '../components/BlogHeader.astro';
+import ImageZoom from '../components/ImageZoom.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -71,5 +72,6 @@ const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
   >
     <BlogHeader activeTab={activeTab} />
     <slot />
+    <ImageZoom lang={lang} />
   </body>
 </html>

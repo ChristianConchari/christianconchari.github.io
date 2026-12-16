@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="364" viewBox="0 0 640 364" font-family="Inter, system-ui, sans-serif">
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b5e6e"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c22f2f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1e7a45"/></marker></defs>
+<rect width="640" height="364" rx="10" fill="#fff"/>
+<text x="24" y="34" font-size="16" fill="#1f2129" text-anchor="start" font-weight="400">Solo el esquema</text>
+<rect x="24" y="44" width="500" height="28" rx="4" fill="#eef0f4" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="44" width="25.0" height="28" rx="4" fill="#2a78d6" stroke="none" stroke-width="1.5"/>
+<text x="536" y="64" font-size="18" fill="#1f2129" text-anchor="start" font-weight="700">2</text>
+<text x="24" y="110" font-size="16" fill="#1f2129" text-anchor="start" font-weight="400">+ glosario de columnas</text>
+<rect x="24" y="120" width="500" height="28" rx="4" fill="#eef0f4" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="120" width="150.0" height="28" rx="4" fill="#2a78d6" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="120" width="25.0" height="28" rx="4" fill="#a9c9f0" stroke="none" stroke-width="1.5"/>
+<text x="536" y="140" font-size="18" fill="#1f2129" text-anchor="start" font-weight="700">12 (+10)</text>
+<text x="24" y="186" font-size="16" fill="#1f2129" text-anchor="start" font-weight="400">+ búsqueda de nombres exactos</text>
+<rect x="24" y="196" width="500" height="28" rx="4" fill="#eef0f4" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="196" width="187.5" height="28" rx="4" fill="#2a78d6" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="196" width="150.0" height="28" rx="4" fill="#a9c9f0" stroke="none" stroke-width="1.5"/>
+<text x="536" y="216" font-size="18" fill="#1f2129" text-anchor="start" font-weight="700">15 (+3)</text>
+<text x="24" y="262" font-size="16" fill="#1f2129" text-anchor="start" font-weight="400">+ verificador con reintentos</text>
+<rect x="24" y="272" width="500" height="28" rx="4" fill="#eef0f4" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="272" width="262.5" height="28" rx="4" fill="#2a78d6" stroke="none" stroke-width="1.5"/>
+<rect x="24" y="272" width="187.5" height="28" rx="4" fill="#a9c9f0" stroke="none" stroke-width="1.5"/>
+<text x="536" y="292" font-size="18" fill="#1f2129" text-anchor="start" font-weight="700">21 (+6)</text>
+<rect x="24" y="328" width="18" height="18" rx="4" fill="#2a78d6" stroke="none" stroke-width="1.5"/>
+<text x="50" y="342" font-size="14" fill="#5b5e6e" text-anchor="start" font-weight="400">Lo que suma cada pieza</text>
+<rect x="250" y="328" width="18" height="18" rx="4" fill="#a9c9f0" stroke="none" stroke-width="1.5"/>
+<text x="276" y="342" font-size="14" fill="#5b5e6e" text-anchor="start" font-weight="400">Ya estaba</text>
+<text x="524" y="342" font-size="14" fill="#5b5e6e" text-anchor="end" font-weight="400">de 40 preguntas</text>
+</svg>
