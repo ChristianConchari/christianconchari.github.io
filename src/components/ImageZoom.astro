@@ -1,46 +1,56 @@
 ---
+import Button from './ui/Button.astro';
+
 interface Props {
   lang?: 'en' | 'es';
 }
 const { lang = 'en' } = Astro.props;
 const t =
   lang === 'es'
-    ? { open: 'Ampliar imagen', close: 'Cerrar imagen ampliada' }
-    : { open: 'Enlarge image', close: 'Close enlarged image' };
+    ? { open: 'Ampliar imagen', close: 'Cerrar' }
+    : { open: 'Enlarge image', close: 'Close' };
 ---
 
 <dialog id="image-zoom" aria-label={t.open} data-open-label={t.open}>
-  <button type="button" aria-label={t.close}>
-    <img alt="" />
-  </button>
+  <div
+    class="bg-background-light dark:border-navy-light dark:bg-background-dark flex h-full w-full cursor-zoom-out flex-col items-end gap-3 rounded-lg border border-gray-200 p-3 md:p-4"
+  >
+    <Button variant="outline" class="h-9 shrink-0 px-3 text-sm"
+      >✕ {t.close}</Button
+    >
+    <div id="image-zoom-stage" class="min-h-0 w-full flex-1"></div>
+  </div>
 </dialog>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('#image-zoom');
-  const large = dialog?.querySelector('img');
-  if (dialog && large) {
-    const open = (img: HTMLImageElement) => {
-      large.src = img.currentSrc || img.src;
-      large.alt = img.alt;
+  const stage = document.querySelector('#image-zoom-stage');
+  if (dialog && stage) {
+    const open = (figure: Element) => {
+      const copy = figure.cloneNode(true) as Element;
+      ['tabindex', 'role', 'style', 'loading'].forEach((a) =>
+        copy.removeAttribute(a)
+      );
+      if (copy.tagName === 'svg') copy.setAttribute('role', 'img');
+      stage.replaceChildren(copy);
       dialog.showModal();
     };
     document
-      .querySelectorAll<HTMLImageElement>('.prose-blog img')
-      .forEach((img) => {
+      .querySelectorAll<HTMLElement>('.prose-blog img, .prose-blog svg.fig')
+      .forEach((el) => {
         // Linked images keep their link behaviour.
-        if (img.closest('a')) return;
-        img.tabIndex = 0;
-        img.setAttribute('role', 'button');
-        img.setAttribute(
-          'aria-label',
-          `${dialog.dataset.openLabel}: ${img.alt}`
-        );
-        img.style.cursor = 'zoom-in';
-        img.addEventListener('click', () => open(img));
-        img.addEventListener('keydown', (event) => {
+        if (el.closest('a')) return;
+        const name =
+          el.getAttribute('aria-label') ?? el.getAttribute('alt') ?? '';
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `${dialog.dataset.openLabel}: ${name}`);
+        el.style.cursor = 'zoom-in';
+        el.addEventListener('click', () => open(el));
+        el.addEventListener('keydown', (event) => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
           event.preventDefault();
-          open(img);
+          open(el);
         });
       });
     // Esc is handled natively by the modal dialog.
@@ -50,32 +60,29 @@ const t =
 
 <style>
   dialog {
-    width: 100vw;
-    height: 100dvh;
-    max-width: 100vw;
-    max-height: 100dvh;
+    width: 96vw;
+    height: 94dvh;
+    max-width: 96vw;
+    max-height: 94dvh;
+    margin: auto;
     padding: 0;
     border: 0;
     background: transparent;
   }
 
   dialog::backdrop {
-    background: rgb(16 17 22 / 0.9);
+    background: color-mix(
+      in srgb,
+      var(--color-background-dark) 85%,
+      transparent
+    );
   }
 
-  button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  #image-zoom-stage :global(img),
+  #image-zoom-stage :global(svg.fig) {
     width: 100%;
     height: 100%;
-    padding: 2vmin;
-    cursor: zoom-out;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
+    margin: 0;
     object-fit: contain;
   }
 </style>
