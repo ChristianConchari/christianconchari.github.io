@@ -30,17 +30,19 @@ Todo corre en local, en una GPU de 12 GB, con un modelo de 14 000 millones de pa
 - **Ley:** busca los artículos relevantes de la Ley 19.886 y el Decreto 661, redacta la respuesta y un verificador comprueba que cada artículo citado esté entre los recuperados.
 - **Fuera de alcance o rechazo:** devuelve un mensaje fijo, sin ejecutar nada.
 
-![Figura 1. Arquitectura del sistema. Las decisiones críticas las toma código, no el modelo.](../../assets/blog/chilecompra/blog4-fig1-arquitectura.svg)
+![Figura 1. Arquitectura del sistema. El modelo propone; el código revisa antes de ejecutar o de citar.](../../assets/blog/chilecompra/blog4-fig1-arquitectura.svg)
 
-*Figura 1. Arquitectura del sistema. Las decisiones críticas las toma código, no el modelo.*
+*Figura 1. Arquitectura del sistema. El modelo propone; el código revisa antes de ejecutar o de citar.*
 
 La regla principal es que el modelo nunca calcula cifras: escribe consultas y redacta con lo que la base de datos devuelve.
+
+El núcleo está separado de la configuración de ChileCompra, y 311 pruebas automatizadas corren sin GPU.
 
 ## El problema: cada fila repite el total de su orden
 
 El archivo de enero de 2026 tiene 349 374 líneas y 131 720 órdenes. Cada fila es una línea de una orden, no la orden completa, y el monto total de la orden se repite en todas sus líneas.
 
-Si sumas esa columna sobre todo el archivo, obtienes cerca de 1,235 billones de pesos. Si antes dejas una sola fila por orden, el total ronda los 565 766 millones. La primera cifra es 2,2 veces la real.
+Si sumas esa columna sobre todo el archivo, obtienes cerca de 1,235 billones de pesos. Si antes dejas una sola fila por orden, el total por orden, entre las que informan monto en pesos, ronda los 565 766 millones. La primera cifra es 2,2 veces la segunda.
 
 ![Figura 2. Sumar las líneas cuenta el total de cada orden varias veces.](../../assets/blog/chilecompra/blog2-fig1-grano.svg)
 
@@ -50,7 +52,7 @@ Este es el tipo de preparación que una persona sin conocimiento técnico no tie
 
 ## Qué hace el verificador
 
-El verificador revisa la estructura de la consulta (con `sqlglot`). Solo acepta lecturas y aplica una **regla de grano**: rechaza toda suma o promedio de un monto de la orden si antes no se dejó una fila por orden. Cuando objeta, explica cómo corregir y el modelo vuelve a intentar, hasta tres veces. Si no lo logra, el sistema declina.
+El verificador revisa la estructura de la consulta (con `sqlglot`). Solo acepta lecturas y aplica una **regla de grano**: rechaza toda suma o promedio de un monto de la orden si antes no se dejó una fila por orden. Cuando objeta, explica cómo corregir y el modelo vuelve a intentar, hasta tres veces. Si no lo logra, el sistema declina. Reconoce las columnas por su nombre, así que no cubre todos los casos.
 
 ![Figura 3. El verificador rechaza la primera consulta y el modelo la corrige en el segundo intento.](../../assets/blog/chilecompra/blog4-fig3-verificador.svg)
 
@@ -93,15 +95,15 @@ Armé 40 preguntas, cada una con su consulta de referencia, y fui sumando un com
 
 *Figura 4. Respuestas correctas que suma cada pieza, sobre 40 preguntas, en una sola ejecución.*
 
-El mayor salto vino del glosario, que no tiene nada de sofisticado: son notas sobre qué significa cada columna. El verificador sumó 6 sin perder ninguna, a cambio de 0,9 s y 1415 tokens más por pregunta, en promedio. En la parte de la ley, 23 de 25 respuestas salieron con citas verificadas.
+El mayor salto vino del glosario, que no tiene nada de sofisticado: son notas sobre qué significa cada columna y sobre las reglas de negocio. El verificador sumó 6 sin perder ninguna, a cambio de 0,9 s y 1415 tokens más de prompt por pregunta, en promedio. En la evaluación completa, el verificador objetó 7 consultas; el modelo las corrigió todas y 6 dieron el resultado exacto. En la parte de la ley, 23 de 25 respuestas salieron con citas verificadas.
 
 Me quedo con esto: buena parte de la mejora no vino de cambiar el modelo, sino de darle contexto y de revisar con código lo que escribe. Es coherente con Huang et al. (2024), que muestran que los modelos no se corrigen de forma fiable sin retroalimentación externa.
 
 ## Qué sigue
 
-El sistema ya responde bien 21 preguntas que empezaron en 2, y cuando no logra escribir una consulta válida prefiere decirlo. Quedan 10 de las 40 sin respuesta, y ahí está el siguiente margen de mejora.
+El sistema ya responde bien 21 preguntas que empezaron en 2. Las respuestas incorrectas sin aviso bajaron de 27 a 7. De las 40, 10 quedan sin respuesta, 7 todavía se responden mal y 2 aciertan solo con un criterio más flexible: ahí está el siguiente margen de mejora.
 
-Probé que el modelo asumiera lo que la pregunta no precisa: respondió más, pero inventó aproximaciones en preguntas que los datos no permiten contestar. Por eso lo dejé conservador. Lo próximo que probaría es separar los datos en dos tablas, órdenes y líneas, para que el error de grano sea más difícil de cometer.
+Probé que el modelo asumiera lo que la pregunta no precisa: respondió más, pero inventó aproximaciones en preguntas que los datos no permiten contestar. Por eso lo dejé conservador. Lo próximo es reducir las negativas y los errores.
 
 Sobre el alcance de las cifras: son 40 preguntas, una sola ejecución y referencias que no validó un especialista en compras públicas.
 

@@ -144,12 +144,13 @@ def grain():
         text(24, 358, "Sumar las líneas", 13, "", "start"),
         rect(24, 368, full, 24, "bar-bad", 4),
         text(24 + full + 12, 385, "≈ 1,235 billones", 14, "mono", "start", 700),
-        text(24, 424, "Una fila por orden", 13, "", "start"),
+        text(24, 424, "Total por orden, entre las que informan monto en pesos", 13, "", "start"),
         rect(24, 434, short, 24, "bar", 4),
         text(24 + short + 12, 451, "≈ 565 766 millones", 14, "mono", "start", 700),
-        text(24, 492, "Sumar las líneas da 2,2 veces el total real.", 14, "", "start"),
+        text(24, 492, "Sumar las líneas da 2,2 veces el total por orden,", 14, "", "start"),
+        text(24, 514, "entre las que informan monto en pesos.", 14, "", "start"),
     ]
-    save("blog2-fig1-grano", 516, p)
+    save("blog2-fig1-grano", 538, p)
 
 
 def verifier():
