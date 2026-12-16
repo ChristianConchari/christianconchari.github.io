@@ -1,0 +1,121 @@
+/*
+  Blog figures (inline SVG, drawn by scripts/chilecompra_figures.py) and the
+  image zoom. Everything maps to the site's theme tokens; surfaces follow
+  Card.astro, chips follow Tag.astro, and success/error follow the contact
+  form (primary / red-500).
+*/
+svg.fig {
+  --fig-surface: #fff;
+  --fig-box: var(--color-background-light);
+  --fig-border: var(--color-gray-200);
+  --fig-text: var(--color-text-light);
+  --fig-muted: var(--color-muted-light);
+  --fig-accent: var(--color-primary);
+  --fig-accent-text: var(--color-secondary);
+  --fig-bad: var(--color-red-500);
+  /* No token for dark-enough error text on white: red-500 deepened with the ink. */
+  --fig-bad-text: color-mix(
+    in oklab,
+    var(--color-red-500) 75%,
+    var(--color-text-light)
+  );
+
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.75rem 0 0.5rem;
+  font-family: var(--font-sans);
+}
+
+.dark svg.fig {
+  --fig-surface: color-mix(
+    in srgb,
+    var(--color-navy-light) 30%,
+    var(--color-background-dark)
+  );
+  --fig-box: var(--color-background-dark);
+  --fig-border: var(--color-navy-light);
+  --fig-text: var(--color-text-dark);
+  --fig-muted: var(--color-muted-dark);
+  --fig-accent-text: var(--color-primary);
+  --fig-bad-text: var(--color-red-500);
+}
+
+.fig text {
+  fill: var(--fig-text);
+}
+.fig .mono {
+  font-family: var(--font-mono);
+}
+.fig .muted {
+  fill: var(--fig-muted);
+}
+.fig .accent {
+  fill: var(--fig-accent-text);
+}
+.fig .bad {
+  fill: var(--fig-bad-text);
+}
+
+.fig .card {
+  fill: var(--fig-surface);
+  stroke: var(--fig-border);
+}
+.fig .box {
+  fill: var(--fig-box);
+  stroke: var(--fig-border);
+  stroke-width: 1.5;
+}
+.fig .box-accent {
+  fill: color-mix(in srgb, var(--fig-accent) 10%, transparent);
+  stroke: var(--fig-accent);
+  stroke-width: 1.5;
+}
+.fig .box-bad {
+  fill: color-mix(in srgb, var(--fig-bad) 8%, transparent);
+  stroke: var(--fig-bad);
+  stroke-width: 1.5;
+}
+
+.fig .rule {
+  fill: none;
+  stroke: var(--fig-border);
+  stroke-width: 1.5;
+}
+.fig .line {
+  fill: none;
+  stroke: var(--fig-muted);
+  stroke-width: 1.5;
+}
+.fig .line-accent {
+  fill: none;
+  stroke: var(--fig-accent);
+  stroke-width: 1.5;
+}
+.fig .line-bad {
+  fill: none;
+  stroke: var(--fig-bad);
+  stroke-width: 1.5;
+}
+.fig .head {
+  fill: var(--fig-muted);
+}
+.fig .head-accent {
+  fill: var(--fig-accent);
+}
+.fig .head-bad {
+  fill: var(--fig-bad);
+}
+
+.fig .track {
+  fill: var(--fig-box);
+}
+.fig .bar {
+  fill: var(--fig-accent);
+}
+.fig .bar-base {
+  fill: color-mix(in srgb, var(--fig-accent) 40%, var(--fig-surface));
+}
+.fig .bar-bad {
+  fill: var(--fig-bad);
+}
